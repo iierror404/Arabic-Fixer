@@ -1005,25 +1005,39 @@ fn shape_run(run: &[char], out: &mut String) {
 }
 
 /// Rewrites Arabic runs in `text` into shaped, visually-ordered form.
+/// Arabic words separated only by whitespace form one run, so the whole
+/// phrase is reordered — not just the letters inside each word.
 /// Returns `None` when the text contains no Arabic-block characters.
 pub(crate) fn reshape(text: &str) -> Option<String> {
     if !text.chars().any(is_arabic_block) {
         return None;
     }
     let chars: Vec<char> = text.chars().collect();
+    let n = chars.len();
     let mut out = String::with_capacity(text.len());
     let mut i = 0;
-    while i < chars.len() {
-        if is_arabic_block(chars[i]) {
-            let start = i;
-            while i < chars.len() && is_arabic_block(chars[i]) {
-                i += 1;
-            }
-            shape_run(&chars[start..i], &mut out);
-        } else {
+    while i < n {
+        if !is_arabic_block(chars[i]) {
             out.push(chars[i]);
             i += 1;
+            continue;
         }
+        // Segment runs from the first Arabic char through the last one,
+        // allowing whitespace inside so whole phrases reorder together.
+        // Trailing whitespace stays outside the reversed run.
+        let start = i;
+        let mut scan_end = i;
+        while scan_end < n
+            && (is_arabic_block(chars[scan_end]) || chars[scan_end].is_whitespace())
+        {
+            scan_end += 1;
+        }
+        let mut end = scan_end;
+        while end > start && chars[end - 1].is_whitespace() {
+            end -= 1;
+        }
+        shape_run(&chars[start..end], &mut out);
+        i = end;
     }
     Some(out)
 }
@@ -1085,5 +1099,33 @@ mod tests {
         let out = reshape("abc سلام def").unwrap();
         assert!(out.starts_with("abc "));
         assert!(out.ends_with(" def"));
+    }
+}
+
+#[cfg(test)]
+mod phrase_tests {
+    use super::*;
+
+    #[test]
+    fn whole_phrase_reorders() {
+        // Two Arabic words: the second must appear left of the first.
+        let out = reshape("سلام بالعالم").unwrap();
+        let first_word_end = out.find(' ').unwrap();
+        // The visual-left word is "بالعالم" shaped+reversed; check the
+        // space sits between the two visual words.
+        assert!(first_word_end > 0);
+        // Compare against shaping each word alone, reversed order.
+        let w1 = reshape("سلام").unwrap();
+        let w2 = reshape("بالعالم").unwrap();
+        assert_eq!(out, format!("{w2} {w1}"));
+    }
+
+    #[test]
+    fn latin_boundaries_hold() {
+        // "hi مرحبا there": space before Arabic has no Arabic before it,
+        // space after has no Arabic after — both stay put.
+        let out = reshape("hi مرحبا there").unwrap();
+        assert!(out.starts_with("hi "));
+        assert!(out.ends_with(" there"));
     }
 }
