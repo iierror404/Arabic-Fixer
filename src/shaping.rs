@@ -636,166 +636,10 @@ const FORMS: &[(u32, u32, u32, u32, u32)] = &[
 
 /// (first, second, isolated, final) ligature pairs.
 const LIGATURES: &[(u32, u32, u32, u32)] = &[
-    (0x0626, 0x0627, 0xFBEA, 0xFBEB),
-    (0x0626, 0x062C, 0xFC00, 0xFC97),
-    (0x0626, 0x062D, 0xFC01, 0xFC98),
-    (0x0626, 0x062E, 0x0, 0xFC99),
-    (0x0626, 0x0631, 0x0, 0xFC64),
-    (0x0626, 0x0632, 0x0, 0xFC65),
-    (0x0626, 0x0645, 0xFC02, 0xFCDF),
-    (0x0626, 0x0646, 0x0, 0xFC67),
-    (0x0626, 0x0647, 0x0, 0xFCE0),
-    (0x0626, 0x0648, 0xFBEE, 0xFBEF),
-    (0x0626, 0x0649, 0xFC03, 0xFC68),
-    (0x0626, 0x064A, 0xFC04, 0xFC69),
-    (0x0626, 0x06C6, 0xFBF2, 0xFBF3),
-    (0x0626, 0x06C7, 0xFBF0, 0xFBF1),
-    (0x0626, 0x06C8, 0xFBF4, 0xFBF5),
-    (0x0626, 0x06D0, 0xFBF6, 0xFBF8),
-    (0x0626, 0x06D5, 0xFBEC, 0xFBED),
-    (0x0628, 0x062C, 0xFC05, 0xFC9C),
-    (0x0628, 0x062D, 0xFC06, 0xFC9D),
-    (0x0628, 0x062E, 0xFC07, 0xFC9E),
-    (0x0628, 0x0631, 0x0, 0xFC6A),
-    (0x0628, 0x0632, 0x0, 0xFC6B),
-    (0x0628, 0x0645, 0xFC08, 0xFCE1),
-    (0x0628, 0x0646, 0x0, 0xFC6D),
-    (0x0628, 0x0647, 0x0, 0xFCE2),
-    (0x0628, 0x0649, 0xFC09, 0xFC6E),
-    (0x0628, 0x064A, 0xFC0A, 0xFC6F),
-    (0x062A, 0x062C, 0xFC0B, 0xFCA1),
-    (0x062A, 0x062D, 0xFC0C, 0xFCA2),
-    (0x062A, 0x062E, 0xFC0D, 0xFCA3),
-    (0x062A, 0x0631, 0x0, 0xFC70),
-    (0x062A, 0x0632, 0x0, 0xFC71),
-    (0x062A, 0x0645, 0xFC0E, 0xFCE3),
-    (0x062A, 0x0646, 0x0, 0xFC73),
-    (0x062A, 0x0647, 0x0, 0xFCE4),
-    (0x062A, 0x0649, 0xFC0F, 0xFC74),
-    (0x062A, 0x064A, 0xFC10, 0xFC75),
-    (0x062B, 0x062C, 0xFC11, 0x0),
-    (0x062B, 0x0631, 0x0, 0xFC76),
-    (0x062B, 0x0632, 0x0, 0xFC77),
-    (0x062B, 0x0645, 0xFC12, 0xFCE5),
-    (0x062B, 0x0646, 0x0, 0xFC79),
-    (0x062B, 0x0647, 0x0, 0xFCE6),
-    (0x062B, 0x0649, 0xFC13, 0xFC7A),
-    (0x062B, 0x064A, 0xFC14, 0xFC7B),
-    (0x062C, 0x062D, 0xFC15, 0xFCA7),
-    (0x062C, 0x0645, 0xFC16, 0xFCA8),
-    (0x062C, 0x0649, 0xFD01, 0xFD1D),
-    (0x062C, 0x064A, 0xFD02, 0xFD1E),
-    (0x062D, 0x062C, 0xFC17, 0xFCA9),
-    (0x062D, 0x0645, 0xFC18, 0xFCAA),
-    (0x062D, 0x0649, 0xFCFF, 0xFD1B),
-    (0x062D, 0x064A, 0xFD00, 0xFD1C),
-    (0x062E, 0x062C, 0xFC19, 0xFCAB),
-    (0x062E, 0x062D, 0xFC1A, 0x0),
-    (0x062E, 0x0645, 0xFC1B, 0xFCAC),
-    (0x062E, 0x0649, 0xFD03, 0xFD1F),
-    (0x062E, 0x064A, 0xFD04, 0xFD20),
-    (0x0633, 0x062C, 0xFC1C, 0xFD34),
-    (0x0633, 0x062D, 0xFC1D, 0xFD35),
-    (0x0633, 0x062E, 0xFC1E, 0xFD36),
-    (0x0633, 0x0631, 0xFD0E, 0xFD2A),
-    (0x0633, 0x0645, 0xFC1F, 0xFCE7),
-    (0x0633, 0x0647, 0x0, 0xFD31),
-    (0x0633, 0x0649, 0xFCFB, 0xFD17),
-    (0x0633, 0x064A, 0xFCFC, 0xFD18),
-    (0x0634, 0x062C, 0xFD09, 0xFD37),
-    (0x0634, 0x062D, 0xFD0A, 0xFD38),
-    (0x0634, 0x062E, 0xFD0B, 0xFD39),
-    (0x0634, 0x0631, 0xFD0D, 0xFD29),
-    (0x0634, 0x0645, 0xFD0C, 0xFD30),
-    (0x0634, 0x0647, 0x0, 0xFD32),
-    (0x0634, 0x0649, 0xFCFD, 0xFD19),
-    (0x0634, 0x064A, 0xFCFE, 0xFD1A),
-    (0x0635, 0x062D, 0xFC20, 0xFCB1),
-    (0x0635, 0x062E, 0x0, 0xFCB2),
-    (0x0635, 0x0631, 0xFD0F, 0xFD2B),
-    (0x0635, 0x0645, 0xFC21, 0xFCB3),
-    (0x0635, 0x0649, 0xFD05, 0xFD21),
-    (0x0635, 0x064A, 0xFD06, 0xFD22),
-    (0x0636, 0x062C, 0xFC22, 0xFCB4),
-    (0x0636, 0x062D, 0xFC23, 0xFCB5),
-    (0x0636, 0x062E, 0xFC24, 0xFCB6),
-    (0x0636, 0x0631, 0xFD10, 0xFD2C),
-    (0x0636, 0x0645, 0xFC25, 0xFCB7),
-    (0x0636, 0x0649, 0xFD07, 0xFD23),
-    (0x0636, 0x064A, 0xFD08, 0xFD24),
-    (0x0637, 0x062D, 0xFC26, 0xFCB8),
-    (0x0637, 0x0645, 0xFC27, 0xFD3A),
-    (0x0637, 0x0649, 0xFCF5, 0xFD11),
-    (0x0637, 0x064A, 0xFCF6, 0xFD12),
-    (0x0638, 0x0645, 0xFC28, 0xFD3B),
-    (0x0639, 0x062C, 0xFC29, 0xFCBA),
-    (0x0639, 0x0645, 0xFC2A, 0xFCBB),
-    (0x0639, 0x0649, 0xFCF7, 0xFD13),
-    (0x0639, 0x064A, 0xFCF8, 0xFD14),
-    (0x063A, 0x062C, 0xFC2B, 0xFCBC),
-    (0x063A, 0x0645, 0xFC2C, 0xFCBD),
-    (0x063A, 0x0649, 0xFCF9, 0xFD15),
-    (0x063A, 0x064A, 0xFCFA, 0xFD16),
-    (0x0641, 0x062C, 0xFC2D, 0xFCBE),
-    (0x0641, 0x062D, 0xFC2E, 0xFCBF),
-    (0x0641, 0x062E, 0xFC2F, 0xFCC0),
-    (0x0641, 0x0645, 0xFC30, 0xFCC1),
-    (0x0641, 0x0649, 0xFC31, 0xFC7C),
-    (0x0641, 0x064A, 0xFC32, 0xFC7D),
-    (0x0642, 0x062D, 0xFC33, 0xFCC2),
-    (0x0642, 0x0645, 0xFC34, 0xFCC3),
-    (0x0642, 0x0649, 0xFC35, 0xFC7E),
-    (0x0642, 0x064A, 0xFC36, 0xFC7F),
-    (0x0643, 0x0627, 0xFC37, 0xFC80),
-    (0x0643, 0x062C, 0xFC38, 0xFCC4),
-    (0x0643, 0x062D, 0xFC39, 0xFCC5),
-    (0x0643, 0x062E, 0xFC3A, 0xFCC6),
-    (0x0643, 0x0644, 0xFC3B, 0xFCEB),
-    (0x0643, 0x0645, 0xFC3C, 0xFCEC),
-    (0x0643, 0x0649, 0xFC3D, 0xFC83),
-    (0x0643, 0x064A, 0xFC3E, 0xFC84),
     (0x0644, 0x0622, 0xFEF5, 0xFEF6),
     (0x0644, 0x0623, 0xFEF7, 0xFEF8),
     (0x0644, 0x0625, 0xFEF9, 0xFEFA),
     (0x0644, 0x0627, 0xFEFB, 0xFEFC),
-    (0x0644, 0x062C, 0xFC3F, 0xFCC9),
-    (0x0644, 0x062D, 0xFC40, 0xFCCA),
-    (0x0644, 0x062E, 0xFC41, 0xFCCB),
-    (0x0644, 0x0645, 0xFC42, 0xFCED),
-    (0x0644, 0x0647, 0x0, 0xFCCD),
-    (0x0644, 0x0649, 0xFC43, 0xFC86),
-    (0x0644, 0x064A, 0xFC44, 0xFC87),
-    (0x0645, 0x0627, 0x0, 0xFC88),
-    (0x0645, 0x062C, 0xFC45, 0xFCCE),
-    (0x0645, 0x062D, 0xFC46, 0xFCCF),
-    (0x0645, 0x062E, 0xFC47, 0xFCD0),
-    (0x0645, 0x0645, 0xFC48, 0xFCD1),
-    (0x0645, 0x0649, 0xFC49, 0x0),
-    (0x0645, 0x064A, 0xFC4A, 0x0),
-    (0x0646, 0x062C, 0xFC4B, 0xFCD2),
-    (0x0646, 0x062D, 0xFC4C, 0xFCD3),
-    (0x0646, 0x062E, 0xFC4D, 0xFCD4),
-    (0x0646, 0x0631, 0x0, 0xFC8A),
-    (0x0646, 0x0632, 0x0, 0xFC8B),
-    (0x0646, 0x0645, 0xFC4E, 0xFCEE),
-    (0x0646, 0x0646, 0x0, 0xFC8D),
-    (0x0646, 0x0647, 0x0, 0xFCEF),
-    (0x0646, 0x0649, 0xFC4F, 0xFC8E),
-    (0x0646, 0x064A, 0xFC50, 0xFC8F),
-    (0x0647, 0x062C, 0xFC51, 0xFCD7),
-    (0x0647, 0x0645, 0xFC52, 0xFCD8),
-    (0x0647, 0x0649, 0xFC53, 0x0),
-    (0x0647, 0x064A, 0xFC54, 0x0),
-    (0x064A, 0x062C, 0xFC55, 0xFCDA),
-    (0x064A, 0x062D, 0xFC56, 0xFCDB),
-    (0x064A, 0x062E, 0xFC57, 0xFCDC),
-    (0x064A, 0x0631, 0x0, 0xFC91),
-    (0x064A, 0x0632, 0x0, 0xFC92),
-    (0x064A, 0x0645, 0xFC58, 0xFCF0),
-    (0x064A, 0x0646, 0x0, 0xFC94),
-    (0x064A, 0x0647, 0x0, 0xFCF1),
-    (0x064A, 0x0649, 0xFC59, 0xFC95),
-    (0x064A, 0x064A, 0xFC5A, 0xFC96),
 ];
 
 /// Returns the joining-type code for `c`, or `None` for Non_Joining.
@@ -841,8 +685,11 @@ fn form_of(base: char) -> (u32, u32, u32, u32) {
 /// run of decimal digits kept in logical order.
 struct Cluster {
     chars: Vec<char>,
-    /// Joining type used for context; `None` for digit clusters.
+    /// Base char for form lookup; `None` for consumed ligature halves.
     joiner: Option<char>,
+    /// Effective joining capability toward the previous/next cluster.
+    join_back: bool,
+    join_fwd: bool,
 }
 
 fn is_arabic_block(c: char) -> bool {
@@ -870,6 +717,15 @@ fn ligature(a: char, b: char) -> Option<(u32, u32)> {
         .map(|i| (LIGATURES[i].2, LIGATURES[i].3))
 }
 
+fn cluster(c: char) -> Cluster {
+    Cluster {
+        chars: vec![c],
+        joiner: Some(c),
+        join_back: joins_back(c),
+        join_fwd: joins_forward(c),
+    }
+}
+
 /// Reorders one maximal Arabic run into visual order with contextual forms.
 fn shape_run(run: &[char], out: &mut String) {
     // Split into clusters: each non-transparent char starts one; transparent
@@ -879,22 +735,21 @@ fn shape_run(run: &[char], out: &mut String) {
         let transparent = join_type(c) == Some(2);
         match clusters.last_mut() {
             Some(cl) if transparent => cl.chars.push(c),
-            _ => clusters.push(Cluster {
-                chars: vec![c],
-                joiner: Some(c),
-            }),
+            _ => clusters.push(cluster(c)),
         }
     }
     // Merge consecutive decimal-digit clusters so numbers stay LTR.
     fn pure_digits(cl: &Cluster) -> bool {
-        cl.joiner.is_some_and(is_decimal) && cl.chars.iter().all(|&c| is_decimal(c))
+        cl.joiner.is_some_and(is_decimal)
+            && !cl.join_back
+            && !cl.join_fwd
+            && cl.chars.iter().all(|&c| is_decimal(c))
     }
     let mut merged: Vec<Cluster> = Vec::with_capacity(clusters.len());
     for cl in clusters {
         match merged.last_mut() {
             Some(prev) if pure_digits(prev) && pure_digits(&cl) => {
                 prev.chars.extend(cl.chars);
-                prev.joiner = None;
             }
             _ => merged.push(cl),
         }
@@ -913,7 +768,7 @@ fn shape_run(run: &[char], out: &mut String) {
         let (Some(a), Some(b)) = (clusters[i].joiner, clusters[i + 1].joiner) else {
             continue;
         };
-        if !joins_forward(a) || !joins_back(b) {
+        if !clusters[i].join_fwd || !clusters[i + 1].join_back {
             continue;
         }
         let Some((iso, fin)) = ligature(a, b) else {
@@ -925,43 +780,38 @@ fn shape_run(run: &[char], out: &mut String) {
         // The final ligature form applies when the first letter also joins
         // to the preceding cluster; otherwise the isolated form does.
         let prev = (0..i).rev().find(|&j| !dead[j] && clusters[j].joiner.is_some());
-        let joined_back = prev.is_some_and(|j| {
-            joins_back(a) && clusters[j].joiner.is_some_and(joins_forward)
-        });
+        let joined_back = prev.is_some_and(|j| clusters[i].join_back && clusters[j].join_fwd);
         lig_form[i] = if joined_back { fin } else { iso };
         if lig_form[i] == 0 {
             lig_form[i] = if fin != 0 { fin } else { iso };
         }
         // The consumed cluster keeps only its marks, appended to the ligature.
         let tail = std::mem::take(&mut clusters[i + 1].chars);
-        // chars[0] of cluster i is replaced later; stash marks of b after it.
         clusters[i].chars.extend(tail.into_iter().skip(1));
         dead[i + 1] = true;
         clusters[i + 1].joiner = None;
+        clusters[i + 1].join_back = false;
+        clusters[i + 1].join_fwd = false;
+        // A lam-alef style ligature ends in a non-joining letter: it connects
+        // backward but never forward to the next cluster.
+        clusters[i].join_fwd = false;
     }
 
     // Compute the contextual form of every surviving base.
     let mut forms = vec![0u32; n];
     for i in 0..n {
-        if dead[i] || clusters[i].joiner.is_none() {
+        if dead[i] || clusters[i].joiner.is_none() || lig_form[i] != 0 {
             continue;
         }
         let c = clusters[i].joiner.unwrap();
-        if lig_form[i] != 0 {
-            continue;
-        }
         let (iso, fin, ini, med) = form_of(c);
         if iso == 0 {
             continue;
         }
         let prev = (0..i).rev().find(|&j| !dead[j] && clusters[j].joiner.is_some());
         let next = ((i + 1)..n).find(|&j| !dead[j] && clusters[j].joiner.is_some());
-        let join_prev = prev.is_some_and(|j| {
-            joins_back(c) && clusters[j].joiner.is_some_and(joins_forward)
-        });
-        let join_next = next.is_some_and(|j| {
-            joins_forward(c) && clusters[j].joiner.is_some_and(joins_back)
-        });
+        let join_prev = prev.is_some_and(|j| clusters[i].join_back && clusters[j].join_fwd);
+        let join_next = next.is_some_and(|j| clusters[i].join_fwd && clusters[j].join_back);
         forms[i] = match (join_prev, join_next) {
             (true, true) => med,
             (false, true) => ini,
@@ -1076,11 +926,11 @@ mod tests {
 
     #[test]
     fn reh_breaks_joining() {
-        // "تجربة": reh (ر) does not join forward, and teh+jeem (تج) ligates,
-        // so five logical chars become four visual glyphs.
+        // "تجربة": reh (ر) does not join forward, splitting the word into
+        // two joined parts; all five letters keep distinct glyphs.
         let out = reshape("تجربة").unwrap();
         let v = cps(&out);
-        assert_eq!(v.len(), 4);
+        assert_eq!(v.len(), 5);
         assert!(v.iter().all(|&c| (0xFB50..=0xFEFF).contains(&c)));
     }
 
@@ -1127,5 +977,29 @@ mod phrase_tests {
         let out = reshape("hi مرحبا there").unwrap();
         assert!(out.starts_with("hi "));
         assert!(out.ends_with(" there"));
+    }
+}
+
+#[cfg(test)]
+mod regression_tests {
+    use super::*;
+
+    #[test]
+    fn as_salamu_alaykum() {
+        // Reference visual-order output: full phrase reversed, letters
+        // shaped, lam-alef ligated, no discretionary ligatures.
+        assert_eq!(
+            reshape("السلام عليكم").unwrap(),
+            "ﻢﻜﻴﻠﻋ ﻡﻼﺴﻟﺍ"
+        );
+    }
+
+    #[test]
+    fn lam_alef_blocks_forward_join() {
+        // The letter after a lam-alef ligature must not join to it:
+        // م in "سلام" takes the isolated form.
+        let out = reshape("سلام").unwrap();
+        assert!(out.contains('\u{FEFC}')); // final lam-alef ligature
+        assert!(out.contains('\u{FEE1}')); // isolated meem
     }
 }
