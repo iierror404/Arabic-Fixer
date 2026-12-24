@@ -6,7 +6,7 @@ A packet mod for **Cinnabar** that fixes Arabic chat text. Bedrock sends chat as
 
 - **Incoming chat** — other players' Arabic messages render connected and correctly ordered
 - **Contextual shaping** — isolated / initial / medial / final letter forms chosen per joining context, driven by Unicode joining-type data
-- **Ligatures** — lam-alef, teh-jeem and ~160 other two-character ligatures
+- **Ligatures** — the lam-alef family (ﻻ and its alef variants), matching standard Arabic typography
 - **Safe passthrough** — `§` formatting codes, Latin text, names, numbers, commands (`/...`), and all non-chat packets are left untouched
 - **Both `TextData` layouts** — `MessageOnly` and `AuthorAndMessage` chat packets, plus `filtered_message` when present
 
