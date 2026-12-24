@@ -33,10 +33,13 @@ Requires the [Cinnabar](https://github.com/cinnabar-mc/cinnabar) workspace (`mod
 
 ```sh
 cargo build -p arabic-fix-mod --target wasm32-unknown-unknown --release
-pack-tool target/wasm32-unknown-unknown/release/arabic_fix_mod.wasm arabic-fix.wasm \
-    --grants grants.json --name "Arabic Fix" --version 0.1.0 \
+cargo build --release --manifest-path pack-tool/Cargo.toml
+pack-tool/target/release/pack-tool target/wasm32-unknown-unknown/release/arabic_fix_mod.wasm arabic-fix.wasm \
+    --grants grants.json --icon arabic-fix-icon.png --name "Arabic Fix" --version 0.1.0 \
     --description "..." --authors iierror404
 ```
+
+`pack-tool/` is included in this repository — it embeds the grants request and metadata into a loadable Cinnabar component.
 
 ## Project layout
 
@@ -45,6 +48,7 @@ src/
   lib.rs      packet-mod entry point (start / on_batch / tick / stop)
   packet.rs   Bedrock batch + Text packet codec and rewrite logic
   shaping.rs  Unicode joining tables and the shaping engine
+pack-tool/    component packer (grants + metadata + icon embedding)
 ```
 
 ## Known limitations
