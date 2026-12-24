@@ -85,10 +85,9 @@ fn put_var_u32(out: &mut Vec<u8>, mut value: u32) {
 }
 
 /// Rewrites the message strings of one encoded `Text` packet entry (header
-/// varint included). `from_client` marks client-to-server traffic, where
-/// leading `/` commands keep their logical order for the server. Returns the
-/// rewritten entry, or `None` when nothing changed or the layout is unknown.
-fn rewrite_text_entry(entry: &[u8], from_client: bool) -> Option<Vec<u8>> {
+/// varint included). Returns the rewritten entry, or `None` when nothing
+/// changed or the layout is unknown.
+fn rewrite_text_entry(entry: &[u8]) -> Option<Vec<u8>> {
     let mut head = Reader::new(entry);
     let header_raw = head.var_u32()?;
     if header_raw & 0x3ff != TEXT_PACKET_ID {
@@ -146,10 +145,6 @@ fn rewrite_text_entry(entry: &[u8], from_client: bool) -> Option<Vec<u8>> {
     let filtered = filtered_span.as_ref().map(abs);
 
     let original = std::str::from_utf8(&entry[message.start..message.end]).ok()?;
-    // Outgoing commands stay logical-order so the server parses them.
-    if from_client && original.starts_with('/') {
-        return None;
-    }
 
     let mut edits: Vec<(StrSpan, String)> = Vec::new();
     if let Some(shaped) = shaping::reshape(original) {
@@ -194,9 +189,10 @@ fn rewrite_text_entry(entry: &[u8], from_client: bool) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// Processes one relayed batch body, rewriting `Text` packets in place.
-/// Returns `None` when nothing changed so the host forwards the original.
-pub(crate) fn process_batch(from_client: bool, batch: &[u8]) -> Option<Vec<u8>> {
+/// Processes one relayed batch body, rewriting incoming `Text` packets in
+/// place. Returns `None` when nothing changed so the host forwards the
+/// original.
+pub(crate) fn process_batch(batch: &[u8]) -> Option<Vec<u8>> {
     let mut out = Vec::with_capacity(batch.len());
     let mut r = Reader::new(batch);
     let mut changed = false;
@@ -210,7 +206,7 @@ pub(crate) fn process_batch(from_client: bool, batch: &[u8]) -> Option<Vec<u8>> 
         let entry = &batch[r.pos..entry_end];
         r.pos = entry_end;
 
-        match rewrite_text_entry(entry, from_client) {
+        match rewrite_text_entry(entry) {
             Some(new_entry) => {
                 changed = true;
                 put_var_u32(&mut out, new_entry.len() as u32);
@@ -279,7 +275,7 @@ mod tests {
     #[test]
     fn reshapes_incoming_chat() {
         let batch = chat_entry("Player", "مرحبا بالعالم");
-        let out = process_batch(false, &batch).expect("batch changed");
+        let out = process_batch(&batch).expect("batch changed");
         let msg = message_of(&out);
         let expected = shaping::reshape("مرحبا بالعالم").unwrap();
         assert_eq!(msg, expected);
@@ -288,18 +284,13 @@ mod tests {
     }
 
     #[test]
-    fn reshapes_outgoing_chat() {
-        let batch = chat_entry("", "تجربة");
-        let out = process_batch(true, &batch).expect("batch changed");
-        assert_eq!(message_of(&out), shaping::reshape("تجربة").unwrap());
-    }
-
-    #[test]
     fn leaves_commands_and_latin_alone() {
+        // Commands keep logical order; they are only reachable client-side,
+        // which never reaches this rewriter, but the codec stays safe.
         let batch = chat_entry("", "/give @s diamond");
-        assert!(process_batch(true, &batch).is_none());
+        assert!(process_batch(&batch).is_none());
         let batch = chat_entry("", "hello world");
-        assert!(process_batch(false, &batch).is_none());
+        assert!(process_batch(&batch).is_none());
     }
 
     #[test]
@@ -309,6 +300,6 @@ mod tests {
         entry.extend_from_slice(&[0xAA; 20]);
         let mut batch = var_u32(entry.len() as u32);
         batch.extend_from_slice(&entry);
-        assert!(process_batch(false, &batch).is_none());
+        assert!(process_batch(&batch).is_none());
     }
 }

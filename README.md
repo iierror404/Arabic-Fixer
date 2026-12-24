@@ -1,11 +1,10 @@
 # Arabic Fixer
 
-A packet mod for **Cinnabar** that fixes Arabic chat text. Bedrock sends chat as logical-order UTF-8, but the client renders it left-to-right with no contextual shaping — so Arabic arrives reversed and with disconnected letters. Arabic Fixer rewrites chat packets in both directions, replacing Arabic runs with pre-shaped presentation forms in visual order.
+A packet mod for **Cinnabar** that fixes Arabic chat text. Bedrock sends chat as logical-order UTF-8, but Cinnabar renders it left-to-right with no contextual shaping — so incoming Arabic arrives reversed and with disconnected letters. Arabic Fixer rewrites server-to-client `Text` packets only, replacing Arabic runs with pre-shaped presentation forms in visual order. Outgoing messages stay logical-order, so every other client keeps rendering your text correctly.
 
 ## Features
 
 - **Incoming chat** — other players' Arabic messages render connected and correctly ordered
-- **Outgoing chat** — your own messages are pre-shaped before sending, so they display correctly for *every* client, modded or not
 - **Contextual shaping** — isolated / initial / medial / final letter forms chosen per joining context, driven by Unicode joining-type data
 - **Ligatures** — lam-alef, teh-jeem and ~160 other two-character ligatures
 - **Safe passthrough** — `§` formatting codes, Latin text, names, numbers, commands (`/...`), and all non-chat packets are left untouched
@@ -20,7 +19,7 @@ A packet mod for **Cinnabar** that fixes Arabic chat text. Bedrock sends chat as
 
 ## Usage
 
-No configuration, no keybinds — it works automatically on every chat message in both directions.
+No configuration, no keybinds — it works automatically on every incoming chat message.
 
 ## How it works
 

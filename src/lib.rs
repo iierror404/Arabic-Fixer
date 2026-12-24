@@ -1,9 +1,11 @@
-//! arabic-fix: a packet mod that reshapes Arabic chat text for Minecraft's LTR renderer.
+//! arabic-fix: a packet mod that reshapes incoming Arabic chat text for
+//! Minecraft's LTR renderer.
 //!
 //! Bedrock sends chat as logical-order UTF-8, but the client renders it
 //! left-to-right with no contextual shaping, so Arabic appears reversed and
-//! disconnected. This mod rewrites `Text` packets in both directions,
-//! replacing Arabic runs with pre-shaped presentation forms in visual order.
+//! disconnected. This mod rewrites server-to-client `Text` packets only —
+//! outgoing messages stay logical-order so other clients render them
+//! correctly.
 
 mod packet;
 mod shaping;
@@ -27,8 +29,13 @@ impl mod_api::packet_mod::Guest for ArabicFix {
         direction: Direction,
         batch: Vec<u8>,
     ) -> Result<Option<Vec<u8>>, String> {
-        let from_client = matches!(direction, Direction::FromClient);
-        Ok(packet::process_batch(from_client, &batch))
+        // Only incoming traffic is reshaped: the client renders LTR with no
+        // shaping, while outgoing text must stay logical-order UTF-8 so
+        // bidi-aware servers and clients receive normal Arabic.
+        if matches!(direction, Direction::FromClient) {
+            return Ok(None);
+        }
+        Ok(packet::process_batch(&batch))
     }
 
     fn tick() -> Result<Outbound, String> {
