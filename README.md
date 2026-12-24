@@ -57,6 +57,3 @@ pack-tool/    component packer (grants + metadata + icon embedding)
 - Coverage focuses on the main Arabic blocks; some extended presentation forms are not mapped.
 - Digits inside Arabic text are kept in logical order as a unit rather than fully bidi-resolved.
 
-## License
-
-Source provided as-is for use with Cinnabar.
